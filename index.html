@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Portfólio Kevin - Batman Theme</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <!-- BACKDROP: skyline + fog -->
+    <div class="backdrop">
+        <!-- SVG Batman logo (top-left) -->
+        <div class="batman-logo" aria-hidden="true">
+            <!-- versão simples do símbolo batman em SVG -->
+            <svg viewBox="0 0 512 512" preserveAspectRatio="xMidYMid meet" width="80" height="40" aria-hidden="true">
+                <path fill="#f6c90e" d="M256 112c-24 0-48 6-68 18-3 2-6 0-8-1-14-7-28-13-44-13-28 0-44 18-44 44 0 19 6 32 10 42 6 13 15 27 19 46 6 29-1 55-21 85-10 15-6 26 9 26 14 0 31-11 40-15 18-8 49-21 86-21 36 0 67 13 85 21 9 4 26 15 40 15 15 0 19-11 9-26-20-30-27-56-21-85 4-19 13-33 19-46 4-10 10-23 10-42 0-26-16-44-44-44-16 0-30 6-44 13-2 1-5 3-8 1-20-12-44-18-68-18z"/>
+            </svg>
+        </div>
+
+        <!-- silhouette skyline using SVG for crisp look -->
+        <svg class="skyline" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+                <linearGradient id="gradSky" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#070707" stop-opacity="0.95" />
+                    <stop offset="100%" stop-color="#0b0b0b" stop-opacity="0.98" />
+                </linearGradient>
+            </defs>
+            <path d="M0,150 L40,120 L80,130 L120,80 L160,100 L200,70 L240,110 L280,90 L320,140 L360,60 L420,100 L460,80 L500,130 L540,90 L580,120 L620,100 L660,140 L700,60 L760,120 L800,100 L840,150 L880,110 L920,130 L960,90 L1000,140 L1040,100 L1100,140 L1140,80 L1180,120 L1200,150 L1200,200 L0,200 Z"
+                  fill="url(#gradSky)"/>
+        </svg>
+
+        <!-- animated fog layers -->
+        <div class="fog fog-1"></div>
+        <div class="fog fog-2"></div>
+    </div>
+
+    <!-- MORCEGOS EM CSS (quantidade média) -->
+    <div class="bats" aria-hidden="true">
+        <!-- criar várias bats; a velocidade e delay serão controlados via CSS -->
+        <span class="bat b1"></span>
+        <span class="bat b2"></span>
+        <span class="bat b3"></span>
+        <span class="bat b4"></span>
+        <span class="bat b5"></span>
+        <span class="bat b6"></span>
+        <span class="bat b7"></span>
+        <span class="bat b8"></span>
+    </div>
+
+    <!-- NAV -->
+    <nav class="navegacao">
+        <ul class="menu">
+            <li><a href="#inicio" class="menu-link">Início</a></li>
+            <li><a href="#sobre" class="menu-link">Sobre</a></li>
+            <li><a href="#projetos" class="menu-link">Projetos</a></li>
+            <li><a href="#contatos" class="menu-link">Contato</a></li>
+        </ul>
+    </nav>
+
+    <!-- MAIN PORTFÓLIO (conteúdo mantido) -->
+    <main id="inicio" class="cabecalho">
+        <img src="./img/kevin.png" alt="Foto de Kevin Lopes" class="foto-perfil">
+        <h1>Kevin Lopes</h1>
+        <p class="cabecalho-sub-titulo">Desenvolvedor Web</p>
+    </main>
+
+    <section id="sobre" class="sobre">
+        <h2 class="sobre-titulo">Sobre mim</h2>
+        <div class="sobre-caixa">
+            <p class="sobre-paragrafo">
+                Sou formado em Técnico em Informática pela POLIMIG, com conhecimento em Python, Java,
+                JavaScript, HTML, CSS e SQL. Tenho facilidade em aprender novas tecnologias, resolver
+                problemas e trabalhar em equipe. Busco minha primeira oportunidade em TI para aplicar o que
+                aprendi no curso e continuar evoluindo profissionalmente.
+            </p>
+        </div>
+    </section>
+
+    <section id="projetos" class="projetos">
+        <h2 class="projetos-titulo">Projetos</h2>
+        <div class="projetos-caixa">
+            <div class="projeto-card">
+                <img src="./img/projeto1.png" alt="Projeto 1" class="projeto-img">
+                <div class="caixa-textos-projetos">
+                    <h3 class="info-projetos">Projeto 1</h3>
+                    <p class="paragrafo-projetos">Descrição do projeto 1</p>
+                </div>
+            </div>
+
+            <div class="projeto-card">
+                <img src="./img/projeto2.png" alt="Projeto 2" class="projeto-img">
+                <div class="caixa-textos-projetos">
+                    <h3 class="info-projetos">Projeto 2</h3>
+                    <p class="paragrafo-projetos">Descrição do projeto 2</p>
+                </div>
+            </div>
+
+            <div class="projeto-card">
+                <img src="./img/projeto3.png" alt="Projeto 3" class="projeto-img">
+                <div class="caixa-textos-projetos">
+                    <h3 class="info-projetos">Projeto 3</h3>
+                    <p class="paragrafo-projetos">Descrição do projeto 3</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contatos" class="contatos">
+        <h2 class="contatos-titulo">Entre em Contato</h2>
+        <form class="formulario-contato" id="formulario" onsubmit="enviarWhats(event)">
+            <input placeholder="Nome" class="campo-form" id="nome">
+            <textarea class="text-form" placeholder="Digite sua mensagem" rows="6" id="mensagem"></textarea>
+            <button type="submit" class="botao-form">Enviar</button>
+        </form>
+    </section>
+
+    <script>
+        // função WhatsApp (mantida)
+        function enviarWhats(event) {
+            event.preventDefault();
+            const nome = document.getElementById('nome').value.trim();
+            const mensagem = document.getElementById('mensagem').value.trim();
+            const telefone = "5531989644228";
+            const texto = `Olá, meu nome é ${nome}. ${mensagem}`;
+            const msg = encodeURIComponent(texto);
+            const url = `https://wa.me/${telefone}?text=${msg}`;
+            window.open(url, '_blank');
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,296 @@
+/* -------------------------
+   STYLES - Batman Theme
+   Morcegos em CSS (opção C)
+   ------------------------- */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+:root{
+    --bg-dark: #050507;
+    --card: rgba(255,255,255,0.04);
+    --bat-yellow: #ffcc00;
+    --muted: #bdbdbd;
+    --accent: #2b2b2b;
+}
+
+/* BODY + BACKDROP */
+body{
+    background: linear-gradient(180deg, #232327 0%, #232327 60%);
+    color: var(--muted);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ---------- BACKDROP: skyline + fog ---------- */
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    pointer-events: none;
+}
+
+/* skyline SVG já em HTML; garantir que fique atrás */
+.skyline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 25vh;
+    opacity: 0.95;
+    transform: translateZ(0);
+    z-index: -2;
+}
+
+/* fog layers */
+.fog {
+    position: absolute;
+    bottom: 0;
+    left: -10%;
+    width: 120%;
+    height: 40vh;
+    background: radial-gradient(50% 50% at 50% 50%, rgba(255,255,255,0.04), rgba(255,255,255,0.0) 60%);
+    filter: blur(30px);
+    z-index: -1;
+    opacity: 0.06;
+    transform: translateY(20px);
+}
+
+.fog-2 {
+    opacity: 0.04;
+    height: 30vh;
+    filter: blur(50px);
+    animation: fogMove 18s linear infinite;
+    transform: translateY(10px);
+}
+
+.fog-1 {
+    animation: fogMove 28s linear infinite reverse;
+}
+
+@keyframes fogMove {
+    0% { transform: translateX(-5%) translateY(0); }
+    50% { transform: translateX(5%) translateY(8px); }
+    100% { transform: translateX(-5%) translateY(0); }
+}
+
+/* ---------- BATMAN LOGO ---------- */
+.batman-logo {
+    position: fixed;
+    top: 14px;
+    left: 18px;
+    z-index: 120;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+}
+
+/* ---------- MORCEGOS (CSS) ----------
+   Each .bat is a container; shape is built with pseudo-elements
+   wings: ::before and ::after; body: main element; 
+   animations: flap (wing rotation) + flight (translate across)
+   ----------------------------------------------------------- */
+
+.bats { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
+
+/* base bat */
+.bat {
+    --w: 44px;
+    --h: 20px;
+    position: absolute;
+    width: var(--w);
+    height: var(--h);
+    left: -20%;
+    top: 50%;
+    transform-origin: center;
+    opacity: 0.95;
+    filter: drop-shadow(0 4px 8px rgba(46, 43, 43, 0.6));
+    animation: flyLinear 12s linear infinite;
+}
+
+/* body (center) */
+.bat::after{
+    content: "";
+    position: absolute;
+    width: 14%;
+    height: 50%;
+    left: 43%;
+    top: 22%;
+    background: #0b0b0b;
+    border-radius: 50% 50% 40% 40%;
+    box-shadow: 0 0 0 2px rgb(0, 0, 0) inset;
+    transform-origin: center;
+    z-index: 3;
+}
+
+/* wings */
+.bat::before{
+    content: "";
+    position: absolute;
+    left: 4%;
+    top: 10%;
+    width: 92%;
+    height: 80%;
+    background: linear-gradient(180deg, #0b0b0b 0%, #1a1a1a 100%);
+    border-radius: 50% / 40%;
+    clip-path: polygon(
+        10% 60%,
+        18% 40%,
+        30% 35%,
+        40% 20%,
+        50% 12%,
+        60% 20%,
+        70% 35%,
+        82% 40%,
+        90% 60%,
+        100% 85%,
+        85% 100%,
+        50% 85%,
+        15% 100%
+    );
+    z-index: 2;
+    transform-origin: 50% 50%;
+    animation: flap 0.6s ease-in-out infinite;
+}
+
+/* flight path and variation by index - controlled below */
+@keyframes flap {
+    0% { transform: rotate(0deg) scaleY(1); }
+    50% { transform: rotate(6deg) scaleY(0.86); }
+    100% { transform: rotate(0deg) scaleY(1); }
+}
+
+/* flight animation: translate horizontally across the screen
+   using large translateX values so bats begin off-left and end off-right */
+@keyframes flyLinear {
+    0% { transform: translateX(-30vw) translateY(0) scale(0.9) rotate(0deg); opacity: 0; }
+    5% { opacity: 1; }
+    50% { transform: translateX(50vw) translateY(-12vh) scale(1.05) rotate(6deg); }
+    75% { transform: translateX(110vw) translateY(2vh) scale(0.95) rotate(-6deg); }
+    100% { transform: translateX(150vw) translateY(0vh) scale(0.9) rotate(0deg); opacity: 0; }
+}
+
+/* Slight variation per bat: starting top, duration, delay, scale */
+.b1 { top: 18vh; animation-duration: 10s; animation-delay: 0s; transform-origin: center; }
+.b2 { top: 35vh; animation-duration: 12s; animation-delay: 1.2s; transform-origin: center; }
+.b3 { top: 50vh; animation-duration: 11.5s; animation-delay: 0.6s; transform-origin: center; }
+.b4 { top: 70vh; animation-duration: 14s; animation-delay: 2.5s; transform-origin: center; }
+.b5 { top: 28vh; animation-duration: 9.5s; animation-delay: 3.2s; transform-origin: center; }
+.b6 { top: 45vh; animation-duration: 13s; animation-delay: 1.8s; transform-origin: center; }
+.b7 { top: 62vh; animation-duration: 10.8s; animation-delay: 2.2s; transform-origin: center; }
+.b8 { top: 12vh; animation-duration: 12.8s; animation-delay: 4s; transform-origin: center; }
+
+/* scale adjustments for variety */
+.b1, .b5 { transform: scale(0.95); }
+.b2, .b8 { transform: scale(1.05); }
+.b4 { transform: scale(0.9); }
+
+/* ---------- NAV ---------- */
+.navegacao {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(10,10,10,0.45);
+    backdrop-filter: blur(6px);
+    z-index: 50;
+    padding: 1.2rem 0;
+}
+
+.menu {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    justify-content: center;
+}
+
+.menu-link {
+    color: var(--bat-yellow);
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    font-size: 1.05rem;
+}
+
+.menu-link::after {
+    content: "";
+    display: block;
+    height: 2px;
+    width: 0%;
+    background: var(--bat-yellow);
+    transition: width .25s;
+}
+.menu-link:hover::after { width: 100%; }
+
+/* ---------- CABEÇALHO ---------- */
+.cabecalho {
+    min-height: 100vh;
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    padding-top: 3.2rem; /* room for nav */
+    text-align: center;
+    z-index: 20;
+    position: relative;
+}
+
+.foto-perfil {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    border: 4px solid var(--bat-yellow);
+    object-fit: cover;
+    box-shadow: 0 10px 40px rgba(246,201,14,0.14);
+}
+
+h1 { font-size: 3.2rem; color: var(--bat-yellow); margin-top: 0.6rem; }
+.cabecalho-sub-titulo { color: #9d9d9d; font-size: 1.2rem; }
+
+/* ---------- SOBRE ---------- */
+.sobre { padding: 5.5rem 1.4rem; z-index: 20; position: relative; }
+.sobre-titulo { color: var(--bat-yellow); font-size: 2.6rem; text-align:center; margin-bottom: 1.2rem; }
+.sobre-caixa {
+    max-width: 900px; margin: 0 auto;
+    background: var(--card); padding: 1.6rem; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.04); backdrop-filter: blur(4px);
+}
+.sobre-paragrafo { color: var(--muted); text-align:center; line-height:1.6; font-size:1.05rem; }
+
+/* ---------- PROJETOS ---------- */
+.projetos { padding: 5.5rem 1.4rem; z-index: 20; position: relative; }
+.projetos-titulo { color: var(--bat-yellow); font-size: 2.6rem; text-align:center; margin-bottom: 1.6rem; }
+.projetos-caixa { max-width:1200px; margin:0 auto; display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1.2rem; }
+.projeto-card { background: var(--card); border-radius:10px; padding-bottom: 0.6rem; border:1px solid rgba(255,255,255,0.04); transition: transform .3s ease, box-shadow .3s ease; }
+.projeto-card:hover { transform: translateY(-8px); box-shadow: 0 12px 30px rgba(246,201,14,0.06); }
+.projeto-img { width:100%; height:160px; object-fit:cover; display:block; }
+.caixa-textos-projetos { padding: 1rem; text-align:center; }
+.info-projetos { color: var(--bat-yellow); font-size:1.1rem; margin-bottom: 6px; }
+.paragrafo-projetos { color: var(--muted); font-size:0.98rem; }
+
+/* ---------- CONTATO ---------- */
+.contatos { padding: 4.5rem 1.4rem 6rem; z-index:20; position: relative; }
+.contatos-titulo { color: var(--bat-yellow); font-size:2.2rem; text-align:center; margin-bottom: 1rem; }
+.formulario-contato {
+    max-width: 680px; margin: 0 auto; display:flex; flex-direction:column; gap: 1rem;
+    background: var(--card); padding: 1.4rem; border-radius: 10px; border:1px solid rgba(255,255,255,0.04);
+}
+.campo-form, .text-form {
+    padding: 0.95rem; border-radius:8px; border:1px solid rgba(255,255,255,0.03); background: #0b0b0b; color: #eee;
+}
+.text-form { min-height: 120px; resize: vertical; }
+.botao-form {
+    padding: 0.95rem 1.2rem; background: linear-gradient(90deg,#f6c90e,#ffd24d); border: none; border-radius:8px;
+    cursor:pointer; font-weight:700; color:#090909; align-self: flex-end;
+}
+.botao-form:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(246,201,14,0.12); }
+
+/* ---------- RESPONSIVO ---------- */
+@media (max-width: 780px) {
+    h1 { font-size: 2.2rem; }
+    .foto-perfil { width: 180px; height: 180px; }
+    .menu { gap: 1rem; }
+    .projeto-img { height: 140px; }
+}
+
+/* ---------- FINE TUNING - accessibility ---------- */
+.menu-link:focus, .botao-form:focus, .campo-form:focus, .text-form:focus { outline: 3px solid rgba(255, 244, 202, 0.15); outline-offset: 2px; }
