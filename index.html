@@ -14,7 +14,7 @@
         <div class="batman-logo" aria-hidden="true">
             <!-- versão simples do símbolo batman em SVG -->
             <svg viewBox="0 0 512 512" preserveAspectRatio="xMidYMid meet" width="80" height="40" aria-hidden="true">
-                <path fill="#f6c90e" d="M256 112c-24 0-48 6-68 18-3 2-6 0-8-1-14-7-28-13-44-13-28 0-44 18-44 44 0 19 6 32 10 42 6 13 15 27 19 46 6 29-1 55-21 85-10 15-6 26 9 26 14 0 31-11 40-15 18-8 49-21 86-21 36 0 67 13 85 21 9 4 26 15 40 15 15 0 19-11 9-26-20-30-27-56-21-85 4-19 13-33 19-46 4-10 10-23 10-42 0-26-16-44-44-44-16 0-30 6-44 13-2 1-5 3-8 1-20-12-44-18-68-18z"/>
+                <path fill="#f6c90e" d="M256 112c-24 0-48 6-68 18-3 2-6 0-8-1-14-7-28-13-44-13-28 0-44 18-44 44 0 19 6 32 10 42 6 13 15 27 19 46 6 29-1 55-21 85-10 15-6 26 9 26 14 0 31-11 40-15 18-8 4-20 8-30 5-13 14-22 27-22 8 0 16 3 22 8 11-4 23-6 36-6s25 2 36 6c6-5 14-8 22-8 13 0 22 9 27 22 4 10 7 22 8 30 31-40 35-66 29-95 4-10 10-23 10-42 0-26-16-44-44-44-16 0-30 6-44 13-2 1-5 3-8 1-20-12-44-18-68-18z"/>
             </svg>
         </div>
 
@@ -26,7 +26,7 @@
                     <stop offset="100%" stop-color="#0b0b0b" stop-opacity="0.98" />
                 </linearGradient>
             </defs>
-            <path d="M0,150 L40,120 L80,130 L120,80 L160,100 L200,70 L240,110 L280,90 L320,140 L360,60 L420,100 L460,80 L500,130 L540,90 L580,120 L620,100 L660,140 L700,60 L760,120 L800,100 L840,150 L880,110 L920,130 L960,90 L1000,140 L1040,100 L1100,140 L1140,80 L1180,120 L1200,150 L1200,200 L0,200 Z"
+            <path d="M0,150 L40,120 L80,130 L120,80 L160,100 L200,70 L240,110 L280,90 L320,140 L360,60 L420,100 L460,80 L500,130 L540,90 L580,120 L620,100 L660,140 L700,60 L760,120 L800,100 L840,150 L880,90 L920,110 L960,80 L1000,120 L1040,100 L1080,140 L1120,70 L1160,100 L1200,90 L1200,200 L0,200 Z"
                   fill="url(#gradSky)"/>
         </svg>
 
@@ -80,38 +80,69 @@
     <section id="projetos" class="projetos">
         <h2 class="projetos-titulo">Projetos</h2>
         <div class="projetos-caixa">
+            <!-- Projeto 1 -->
             <div class="projeto-card">
-                <img src="./img/projeto1.png" alt="Projeto 1" class="projeto-img">
-                <div class="caixa-textos-projetos">
-                    <h3 class="info-projetos">Projeto 1</h3>
-                    <p class="paragrafo-projetos">Descrição do projeto 1</p>
+                <div class="projeto-imagem-placeholder">
+                    <span class="projeto-icon">💻</span>
                 </div>
+                <div class="caixa-textos-projetos">
+                    <h3 class="info-projetos">Sistema de Gestão</h3>
+                    <p class="paragrafo-projetos">Aplicação web para gerenciar dados com Python, Django e banco de dados SQL. Interface intuitiva e responsiva.</p>
+                    <div class="projeto-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Django</span>
+                        <span class="tech-tag">SQL</span>
+                    </div>
+                </div>
+                <a href="#" class="projeto-link">Ver Projeto</a>
             </div>
 
+            <!-- Projeto 2 -->
             <div class="projeto-card">
-                <img src="./img/projeto2.png" alt="Projeto 2" class="projeto-img">
-                <div class="caixa-textos-projetos">
-                    <h3 class="info-projetos">Projeto 2</h3>
-                    <p class="paragrafo-projetos">Descrição do projeto 2</p>
+                <div class="projeto-imagem-placeholder">
+                    <span class="projeto-icon">⚙️</span>
                 </div>
+                <div class="caixa-textos-projetos">
+                    <h3 class="info-projetos">API REST</h3>
+                    <p class="paragrafo-projetos">Backend robusto desenvolvido em Java para integração com múltiplas plataformas. Autenticação e validação completas.</p>
+                    <div class="projeto-tech">
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">REST API</span>
+                        <span class="tech-tag">JSON</span>
+                    </div>
+                </div>
+                <a href="#" class="projeto-link">Ver Projeto</a>
             </div>
 
+            <!-- Projeto 3 -->
             <div class="projeto-card">
-                <img src="./img/projeto3.png" alt="Projeto 3" class="projeto-img">
-                <div class="caixa-textos-projetos">
-                    <h3 class="info-projetos">Projeto 3</h3>
-                    <p class="paragrafo-projetos">Descrição do projeto 3</p>
+                <div class="projeto-imagem-placeholder">
+                    <span class="projeto-icon">🎨</span>
                 </div>
+                <div class="caixa-textos-projetos">
+                    <h3 class="info-projetos">Aplicação Web</h3>
+                    <p class="paragrafo-projetos">Frontend moderno e responsivo com JavaScript, HTML5 e CSS3. Design interativo com animações e efeitos visuais.</p>
+                    <div class="projeto-tech">
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">HTML5</span>
+                        <span class="tech-tag">CSS3</span>
+                    </div>
+                </div>
+                <a href="#" class="projeto-link">Ver Projeto</a>
             </div>
+        </div>
+
+        <div class="projetos-nota">
+            <p>💡 <strong>Nota:</strong> Compartilharei meus projetos reais em breve! Enquanto isso, estes showcases representam as tecnologias que domino.</p>
         </div>
     </section>
 
     <section id="contatos" class="contatos">
         <h2 class="contatos-titulo">Entre em Contato</h2>
         <form class="formulario-contato" id="formulario" onsubmit="enviarWhats(event)">
-            <input placeholder="Nome" class="campo-form" id="nome">
-            <textarea class="text-form" placeholder="Digite sua mensagem" rows="6" id="mensagem"></textarea>
-            <button type="submit" class="botao-form">Enviar</button>
+            <input placeholder="Nome" class="campo-form" id="nome" required>
+            <textarea class="text-form" placeholder="Digite sua mensagem" rows="6" id="mensagem" required></textarea>
+            <button type="submit" class="botao-form">Enviar via WhatsApp</button>
         </form>
     </section>
 
